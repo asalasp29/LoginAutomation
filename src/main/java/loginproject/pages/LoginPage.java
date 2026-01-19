@@ -4,6 +4,7 @@ import loginproject.base.BasePage;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.testng.Assert;
 
 public class LoginPage extends BasePage {
 
@@ -11,6 +12,8 @@ public class LoginPage extends BasePage {
     private final By userName = By.xpath("//input[@id='loginusername']");
     private final By userPassword = By.cssSelector("#loginpassword");
     private final By loginButton = By.xpath("//button[@onclick='logIn()']");
+    private final By loginNameOfUser = By.id("nameofuser");
+    private final By logoutLink = By.xpath("//a[@id='logout2']");
     private Alert alert;
 
     //private final WebElement userName1 = driver.findElement(By.xpath("//input[@id=loginusername]"));
@@ -18,7 +21,6 @@ public class LoginPage extends BasePage {
 
     public LoginPage(WebDriver driver){
         super(driver); // super() -> This calls BasePage Constructor
-
     }
 
     public void visitLoginPage(){
@@ -29,10 +31,14 @@ public class LoginPage extends BasePage {
         clickElement(loginLink);
     }
 
-    public void enterUsername (String username) {
+   public void enterUsername (String username) {
        waitForElementToBeVisible(userName);
        sendTextElement(userName, username);
+    }
 
+    public void  clearUsername(){
+        waitForElementToBeVisible(userName);
+        clearTextElement(userName);
     }
 
     public void enterPassword(String password){
@@ -44,9 +50,22 @@ public class LoginPage extends BasePage {
         clickElement(loginButton);
     }
 
-    public void validateAlert(){
+    public void clickLogoutLink(){
+        clickElement(logoutLink);
+    }
+
+    public void validateAlert(String expectedMessage) {
         waitForAlertToBeVisible();
-         driver.switchTo().alert();
+        alert = driver.switchTo().alert();
+        String actualMessage = alert.getText();
+        Assert.assertEquals(actualMessage, expectedMessage);
+        acceptAlert();
+    }
+
+    public String successfullLogin(){
+        waitForElementToBeVisible(loginNameOfUser);
+        String actualLocatorMsg= getElementText(loginNameOfUser);
+        return actualLocatorMsg;
     }
 
     public void loginTestFunctionality(String username, String password){
@@ -55,7 +74,18 @@ public class LoginPage extends BasePage {
         enterUsername(username);
         enterPassword(password);
         clickLoginButton();
-        validateAlert();
+        String expectedLocatorMsg = "Welcome " + username;
+        Assert.assertEquals(successfullLogin(), expectedLocatorMsg);
+
+    }
+
+    public void loginEdgeScenarios(String username, String password, String expectedMessage){
+        visitLoginPage();
+        openLoginModal();
+        enterUsername(username);
+        enterPassword(password);
+        clickLoginButton();
+        validateAlert(expectedMessage);
     }
 
 }

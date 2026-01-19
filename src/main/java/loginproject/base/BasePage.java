@@ -41,11 +41,16 @@ public class BasePage {
     protected Alert waitForAlertToBeVisible(){
         String msg = String.format("Test timed out Alert visibility");
         return explicitWait.withMessage(msg).until(ExpectedConditions.alertIsPresent());
+
     }
 
     protected Alert waitForAlertToBeVisible(int timeout){
         String msg = String.format("Test timed out Alert visibility: Time %d seconds", timeout);
         return (Alert) (new WebDriverWait(this.driver, Duration.ofSeconds(timeout))).withMessage(msg).until(ExpectedConditions.alertIsPresent());
+    }
+
+    protected void acceptAlert(){
+        waitForAlertToBeVisible().accept();
     }
 
     protected void clickElement(By locator){
@@ -59,7 +64,6 @@ public class BasePage {
 
     //Assert vs Assertion?
 
-
     protected void sendTextElement(By locator, String text){
         try{
             waitForElementToBeVisible(locator);
@@ -67,7 +71,20 @@ public class BasePage {
         }catch (Exception e){
             Assert.fail(String.format("Failed to send text %s to %s | Exception: %s", text, locator.toString(), e.getMessage()));
         }
+    }
 
+    protected void clearTextElement(By locator){
+        try{
+            waitForElementToBeVisible(locator);
+            driver.findElement(locator).clear();
+        }catch (Exception e){
+            Assert.fail(String.format("Failed to clear text %s | Exception: %s", locator.toString(), e.getMessage()));
+        }
+    }
+
+
+    protected String getElementText(By locator) {
+        return driver.findElement(locator).getText();
     }
 
 }
