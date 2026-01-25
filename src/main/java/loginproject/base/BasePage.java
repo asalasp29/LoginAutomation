@@ -52,6 +52,9 @@ public class BasePage {
     protected void acceptAlert(){
         waitForAlertToBeVisible().accept();
     }
+    protected void dismissAlert(){
+        waitForAlertToBeVisible().dismiss();
+    }
 
     protected void clickElement(By locator){
         try {
@@ -81,7 +84,6 @@ public class BasePage {
             Assert.fail(String.format("Failed to clear text %s | Exception: %s", locator.toString(), e.getMessage()));
         }
     }
-
 
     protected String getElementText(By locator) {
         return driver.findElement(locator).getText();

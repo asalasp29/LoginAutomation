@@ -25,7 +25,16 @@ public class LoginPage extends BasePage {
 
     public void visitLoginPage(){
         super.visitPage("https://www.demoblaze.com/");
+        validateLoginPage();
     }
+
+    public void validateLoginPage(){
+        waitForElementToBeVisible(loginLink);
+        String actualLoginLocator= getElementText(loginLink);
+        String expectedLoginLocator = "Log in";
+        Assert.assertEquals(actualLoginLocator, expectedLoginLocator, "Error - The actual Locator is: " + actualLoginLocator + " ,but the systems expects: " + expectedLoginLocator);
+    }
+
     public void openLoginModal (){
         waitForElementToBeVisible(loginLink);
         clickElement(loginLink);
@@ -54,38 +63,52 @@ public class LoginPage extends BasePage {
         clickElement(logoutLink);
     }
 
+    public void verifySuccessfulLogout(){
+        waitForElementToBeVisible(logoutLink);
+        clickLogoutLink();
+        validateLoginPage();
+    }
+
     public void validateAlert(String expectedMessage) {
         waitForAlertToBeVisible();
         alert = driver.switchTo().alert();
         String actualMessage = alert.getText();
-        Assert.assertEquals(actualMessage, expectedMessage);
+        Assert.assertEquals(actualMessage, expectedMessage,"Error - The actual message is: " + actualMessage + " ,but the systems expects: " + expectedMessage);
+    }
+
+    public void validateAndAcceptAlert(String expectedMessage){
+        validateAlert(expectedMessage);
         acceptAlert();
     }
 
-    public String successfullLogin(){
-        waitForElementToBeVisible(loginNameOfUser);
-        String actualLocatorMsg= getElementText(loginNameOfUser);
-        return actualLocatorMsg;
+    public void validateAndCloseAlert(String expectedMessage){
+        validateAlert(expectedMessage);
+        dismissAlert();
     }
 
-    public void loginTestFunctionality(String username, String password){
+    public void verifySuccessfulLogin(String username){
+        waitForElementToBeVisible(loginNameOfUser);
+        String actualLocatorMsg= getElementText(loginNameOfUser);
+        String expectedLocatorMsg = "Welcome " + username;
+        Assert.assertEquals(actualLocatorMsg, expectedLocatorMsg, "Error - The actual message is: " + actualLocatorMsg + " ,but the systems expects: " + expectedLocatorMsg);
+    }
+
+    public void loginHappyPath(String username, String password){
         visitLoginPage();
         openLoginModal();
         enterUsername(username);
         enterPassword(password);
         clickLoginButton();
-        String expectedLocatorMsg = "Welcome " + username;
-        Assert.assertEquals(successfullLogin(), expectedLocatorMsg);
+    }
 
+    public void successfulLoginFunctionality(String username, String password){
+        loginHappyPath(username, password);
+        verifySuccessfulLogin(username);
     }
 
     public void loginEdgeScenarios(String username, String password, String expectedMessage){
-        visitLoginPage();
-        openLoginModal();
-        enterUsername(username);
-        enterPassword(password);
-        clickLoginButton();
-        validateAlert(expectedMessage);
+        loginHappyPath(username, password);
+        validateAndAcceptAlert(expectedMessage);
     }
 
 }

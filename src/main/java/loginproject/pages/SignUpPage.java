@@ -21,6 +21,14 @@ public class SignUpPage extends BasePage {
 
     public void visitSignUpPage(){
         super.visitPage("https://www.demoblaze.com/");
+        validateSignPage();
+    }
+
+    public void validateSignPage(){
+        waitForElementToBeVisible(signUpLink);
+        String actualLoginLocator= getElementText(signUpLink);
+        String expectedLoginLocator = "Sign up";
+        Assert.assertEquals(actualLoginLocator, expectedLoginLocator, "Error - The actual Locator is: " + actualLoginLocator + " ,but the systems expects: " + expectedLoginLocator);
     }
 
     public void openSignUpModal(){
@@ -52,17 +60,19 @@ public class SignUpPage extends BasePage {
         signAlert = driver.switchTo().alert();
         String actualmessage = signAlert.getText();
         Assert.assertEquals(actualmessage,expectedMessage);
+    }
+
+    public void validateAndAcceptSignAlert(String expectedMessage) {
+        validateSignAlert(expectedMessage);
         acceptAlert();
     }
 
     public void signUser(String username, String password, String expectedMessage){
-        SignUpPage signUp = new SignUpPage(driver);
-        signUp.visitSignUpPage();
-        signUp.openSignUpModal();
-        signUp.sendUsername(username);
-        signUp.sendPassword(password);
-        signUp.clickSignUpButton();
-        signUp.validateSignAlert(expectedMessage);
+       visitSignUpPage();
+       openSignUpModal();
+       sendUsername(username);
+       sendPassword(password);
+       clickSignUpButton();
+       validateAndAcceptSignAlert(expectedMessage);
     }
-
 }
