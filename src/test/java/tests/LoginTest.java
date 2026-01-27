@@ -1,4 +1,4 @@
-package loginproject.tests;
+package tests;
 
 
 import loginproject.base.BaseTest;
@@ -10,12 +10,13 @@ public class LoginTest extends BaseTest {
     @Test
     public void test(){
         LoginPage login = new LoginPage(driver);
-        login.visitLoginPage();  // Encapsular metodo para futuros Test Cases.,
+        login.loginTestFunctionality("test", "password123!"); // Encapsulate method for future Test Cases
+        /*login.visitLoginPage();
         login.openLoginModal();
         login.enterUsername("ana");
         login.enterPassword("Password123!");
         login.clickLoginButton();
-        login.validateAlert();
+        login.validateAlert();*/
 
     }
 }

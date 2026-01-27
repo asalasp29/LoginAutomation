@@ -49,6 +49,14 @@ public class LoginPage extends BasePage {
          driver.switchTo().alert();
     }
 
+    public void loginTestFunctionality(String username, String password){
+        visitLoginPage();
+        openLoginModal();
+        enterUsername(username);
+        enterPassword(password);
+        clickLoginButton();
+        validateAlert();
+    }
 
 }
 
