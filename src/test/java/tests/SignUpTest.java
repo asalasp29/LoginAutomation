@@ -3,8 +3,12 @@ package tests;
 import loginproject.base.BaseTest;
 import loginproject.pages.LoginPage;
 import loginproject.pages.SignUpPage;
+import loginproject.utils.ExcelUtils;
+import loginproject.utils.UserColumnIndex;
 import loginproject.utils.UserGenerator;
 import org.testng.annotations.Test;
+
+import java.util.List;
 
 public class SignUpTest extends BaseTest {
 
@@ -13,17 +17,26 @@ public class SignUpTest extends BaseTest {
         SignUpPage signUp = new SignUpPage(driver);
         LoginPage loginPage = new LoginPage(driver);
         UserGenerator userData = new UserGenerator();
+        List<List<String>> data = ExcelUtils.getCSVData("/src/main/resources/dataFiles/UserData.csv", true);
 
-        String username = userData.userDateFormatter();
-        String password = "Password!";
+        for (List<String> userRow : data){
+           /* String username = userData.userDateFormatter();
+            String password = "Password!";*/
 
-        signUp.visitSignUpPage();
-        signUp.openSignUpModal();
-        signUp.sendUsername(username);
-        signUp.sendPassword(password);
-        signUp.clickSignUpButton();
-        signUp.validateAndAcceptSignAlert("Sign up successful.");
-        loginPage.successfulLoginFunctionality(username,password);
+            String username = userRow.get(UserColumnIndex.username) + userData.userDateFormatter();
+            String password = userRow.get(UserColumnIndex.password);
+
+            signUp.visitSignUpPage();
+            signUp.openSignUpModal();
+            signUp.sendUsername(username);
+            signUp.sendPassword(password);
+            signUp.clickSignUpButton();
+            signUp.validateAndAcceptSignAlert("Sign up successful.");
+            loginPage.successfulLoginFunctionality(username,password);
+            loginPage.verifySuccessfulLogout();
+        }
+
+
     }
 
     @Test

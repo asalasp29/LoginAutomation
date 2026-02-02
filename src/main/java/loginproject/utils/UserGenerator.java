@@ -8,7 +8,7 @@ public class UserGenerator {
     public String userDateFormatter(){
         DateTimeFormatter format = DateTimeFormatter.ofPattern("ddMMyyyy_HHmmss");
         System.out.println("employee"+ LocalDateTime.now().format(format));
-        return "employee"+ LocalDateTime.now().format(format);
+        return LocalDateTime.now().format(format);
 
     }
 }

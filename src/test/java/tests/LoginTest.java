@@ -28,7 +28,7 @@ public class LoginTest extends BaseTest {
         LoginPage login = new LoginPage(driver);
         UserGenerator userData = new UserGenerator();
         String username = userData.userDateFormatter();
-        login.loginEdgeScenarios(username,"Password", "User does not exist.");
+        login.loginEdgeScenarios(username,"Password", "User does not exist1234.");
     }
 
     @Test

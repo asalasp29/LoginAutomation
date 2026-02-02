@@ -1,0 +1,40 @@
+package loginproject.utils;
+
+import java.io.File;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
+
+public class ExcelUtils {
+
+    public static List<List<String>> getCSVData(String filename, boolean skipHeader){
+        List<List<String>> allData = new ArrayList<>();
+        String path = SystemUtils.getFilePath(filename);
+        int lineNumber = 0;
+
+        try (Scanner scanner = new Scanner(new File(path))){
+            if (skipHeader && scanner.hasNextLine()){
+              scanner.nextLine();
+              lineNumber++;
+            }
+            while (scanner.hasNextLine()){
+                String line = scanner.nextLine().trim();
+                lineNumber++;
+                if (line.isEmpty()){
+                    System.out.println("System ignores empty line: " + lineNumber);
+                    continue;
+                }
+                List <String> row = Arrays.asList(line.split(","));
+                if(row.size() <2){
+                    System.out.println("System ignores invalid line: " + lineNumber);
+                    continue;
+                }
+                allData.add(row);
+            }
+        }catch (Exception e){
+            System.out.println("Error, the file cannot be found: " + e);
+        }
+        return allData;
+    }
+}
