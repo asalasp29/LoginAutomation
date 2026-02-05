@@ -1,7 +1,6 @@
 username, password
-employeeP, password123
-employeeQ, qwerty456
+employeeA, password123
+employeeB, qwerty456
+employeeC, alice789
 employeeT,
-employeeA, alice789
-employeeB, bobpassword
-
+employeeA, password123

@@ -25,7 +25,7 @@ public class ExcelUtils {
                     System.out.println("System ignores empty line: " + lineNumber);
                     continue;
                 }
-                List <String> row = Arrays.asList(line.split(","));
+                List <String> row = Arrays.asList(line.split(",", -1));
                 if(row.size() <2){
                     System.out.println("System ignores invalid line: " + lineNumber);
                     continue;

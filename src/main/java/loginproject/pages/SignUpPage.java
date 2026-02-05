@@ -58,8 +58,8 @@ public class SignUpPage extends BasePage {
     public void validateSignAlert(String expectedMessage) {
         waitForAlertToBeVisible();
         signAlert = driver.switchTo().alert();
-        String actualmessage = signAlert.getText();
-        Assert.assertEquals(actualmessage,expectedMessage);
+        String actualMessage = signAlert.getText();
+        Assert.assertEquals(actualMessage,expectedMessage);
     }
 
     public void validateAndAcceptSignAlert(String expectedMessage) {

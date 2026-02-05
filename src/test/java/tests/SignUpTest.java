@@ -8,6 +8,7 @@ import loginproject.utils.UserColumnIndex;
 import loginproject.utils.UserGenerator;
 import org.testng.annotations.Test;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class SignUpTest extends BaseTest {
@@ -17,14 +18,9 @@ public class SignUpTest extends BaseTest {
         SignUpPage signUp = new SignUpPage(driver);
         LoginPage loginPage = new LoginPage(driver);
         UserGenerator userData = new UserGenerator();
-        List<List<String>> data = ExcelUtils.getCSVData("/src/main/resources/dataFiles/UserData.csv", true);
 
-        for (List<String> userRow : data){
-           /* String username = userData.userDateFormatter();
-            String password = "Password!";*/
-
-            String username = userRow.get(UserColumnIndex.username) + userData.userDateFormatter();
-            String password = userRow.get(UserColumnIndex.password);
+        String username = userData.userDateFormatter();
+        String password = "Password!";
 
             signUp.visitSignUpPage();
             signUp.openSignUpModal();
@@ -34,9 +30,6 @@ public class SignUpTest extends BaseTest {
             signUp.validateAndAcceptSignAlert("Sign up successful.");
             loginPage.successfulLoginFunctionality(username,password);
             loginPage.verifySuccessfulLogout();
-        }
-
-
     }
 
     @Test
@@ -69,4 +62,44 @@ public class SignUpTest extends BaseTest {
         String username = userData.userDateFormatter();
         signPage.signUser(username,"","Please fill out Username and Password." );
     }
+
+    @Test
+    public void massiveSign(){
+        SignUpPage signUp = new SignUpPage(driver);
+        UserGenerator userData = new UserGenerator();
+        List<List<String>> data = ExcelUtils.getCSVData("/src/main/resources/dataFiles/UserData.csv", true);
+
+        int maxUser = Math.min(data.size(),5); // Math.min function = compares two values and returns the smaller one.
+        List<String> createdUsers = new ArrayList<>(); // Username ArrayList to save created users.
+
+
+        for (int i = 0; i < maxUser; i++){
+            List<String> userRow = data.get(i);
+            String rawUsername = userRow.get(UserColumnIndex.username).trim();
+            String password = userRow.get(UserColumnIndex.password).trim();
+            System.out.println(rawUsername);
+
+            if (rawUsername.isEmpty() || password.isEmpty()){
+                signUp.signUser(rawUsername,password,"Please fill out Username and Password.");
+                continue;
+            }
+            String username = rawUsername + userData.userCSVDate();
+            System.out.println(username);
+            boolean exists = false; // reset exists per iteration
+            for (String row: createdUsers){
+                if(row.equals(username)){
+                    exists = true;
+                    break;
+                }
+            }
+            if(exists){
+                signUp.signUser(username,password,"This user already exist.");
+                continue;
+            }
+            signUp.signUser(username,password,"Sign up successful.");
+            createdUsers.add(username);
+            System.out.println(createdUsers);
+        }
+    }
 }
+
