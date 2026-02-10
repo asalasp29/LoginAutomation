@@ -1,6 +1,9 @@
 package loginproject.utils;
 
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -37,4 +40,26 @@ public class ExcelUtils {
         }
         return allData;
     }
+
+    public static List<List<String>> getBufferReader(String filename, boolean skipHeader){
+        List<List<String>> allData = new ArrayList<>();
+        String getPath = SystemUtils.getFilePath(filename);
+
+        try (BufferedReader bufferReaderData = new BufferedReader(new FileReader(getPath))){
+            String line;
+
+            if(skipHeader){
+                bufferReaderData.readLine();
+            }
+            while ((line = bufferReaderData.readLine())!= null){
+                List<String> row = Arrays.asList(line.split(","));
+                allData.add(row);
+            }
+        } catch (IOException e){
+            throw new RuntimeException("Error, the file cannot be found: " + e);
+        }
+        return allData;
+    }
 }
+
+
