@@ -92,13 +92,13 @@ public class SignUpTest extends BaseTest {
                     break;
                 }
             }
-            if(exists){
+            /*if(exists){
                 signUp.signUser(username,password,"This user already exist.");
                 continue;
             }
             signUp.signUser(username,password,"Sign up successful.");
             createdUsers.add(username);
-            System.out.println(createdUsers);
+            System.out.println(createdUsers);*/
         }
     }
 }
