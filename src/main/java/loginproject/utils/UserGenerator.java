@@ -7,13 +7,11 @@ public class UserGenerator {
 
     public String userDateFormatter(){
         DateTimeFormatter format = DateTimeFormatter.ofPattern("ddMMyyyy_HHmmss");
-        System.out.println("employee"+ LocalDateTime.now().format(format));
         return "employee" + LocalDateTime.now().format(format);
     }
 
     public String userCSVDate(){
-        DateTimeFormatter format = DateTimeFormatter.ofPattern("ddMMyyyy_mm");
-       // System.out.println( LocalDateTime.now().format(format));
+        DateTimeFormatter format = DateTimeFormatter.ofPattern("ddMMyyyy_mmss");
         return LocalDateTime.now().format(format);
     }
 }

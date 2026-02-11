@@ -75,4 +75,21 @@ public class SignUpPage extends BasePage {
        clickSignUpButton();
        validateAndAcceptSignAlert(expectedMessage);
     }
+
+    public void testUserExist(String username, String password){
+        signUser(username, password, "Sign up successful.");
+        signUser(username, password, "This user already exist.");
+    }
+
+    public void passwordEmpty(String username, String password){
+        signUser(username,password,"Please fill out Username and Password." );
+    }
+
+    public void userEmpty(String username, String password){
+        signUser(username,password,"Please fill out Username and Password." );
+    }
+
+    public void registerUser(String username, String password){
+        signUser(username, password, "Sign up successful.");
+    }
 }

@@ -8,7 +8,6 @@ import loginproject.utils.UserColumnIndex;
 import loginproject.utils.UserGenerator;
 import org.testng.annotations.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class SignUpTest extends BaseTest {
@@ -22,18 +21,18 @@ public class SignUpTest extends BaseTest {
         String username = userData.userDateFormatter();
         String password = "Password!";
 
-            signUp.visitSignUpPage();
-            signUp.openSignUpModal();
-            signUp.sendUsername(username);
-            signUp.sendPassword(password);
-            signUp.clickSignUpButton();
-            signUp.validateAndAcceptSignAlert("Sign up successful.");
-            loginPage.successfulLoginFunctionality(username,password);
-            loginPage.verifySuccessfulLogout();
+        signUp.visitSignUpPage();
+        signUp.openSignUpModal();
+        signUp.sendUsername(username);
+        signUp.sendPassword(password);
+        signUp.clickSignUpButton();
+        signUp.validateAndAcceptSignAlert("Sign up successful.");
+        loginPage.successfulLoginFunctionality(username, password);
+        loginPage.verifySuccessfulLogout();
     }
 
     @Test
-    public void testUserExist(){
+    public void testUserExist() {
         SignUpPage signUp = new SignUpPage(driver);
         UserGenerator userData = new UserGenerator();
         String username = userData.userDateFormatter();
@@ -44,32 +43,32 @@ public class SignUpTest extends BaseTest {
     }
 
     @Test
-    public void UserNameAndPasswordEmpty(){
+    public void UserNameAndPasswordEmpty() {
         SignUpPage signPage = new SignUpPage(driver);
-        signPage.signUser("","","Please fill out Username and Password." );
+        signPage.signUser("", "", "Please fill out Username and Password.");
     }
 
     @Test
-    public void UserNameEmpty(){
+    public void UserNameEmpty() {
         SignUpPage signPage = new SignUpPage(driver);
-        signPage.signUser("","Test1234","Please fill out Username and Password." );
+        signPage.signUser("", "Test1234", "Please fill out Username and Password.");
     }
 
     @Test
-    public void PasswordEmpty(){
+    public void PasswordEmpty() {
         SignUpPage signPage = new SignUpPage(driver);
         UserGenerator userData = new UserGenerator();
         String username = userData.userDateFormatter();
-        signPage.signUser(username,"","Please fill out Username and Password." );
+        signPage.signUser(username, "", "Please fill out Username and Password.");
     }
 
-    @Test
+    /*@Test
     public void massiveSign(){
         SignUpPage signUp = new SignUpPage(driver);
         UserGenerator userData = new UserGenerator();
         List<List<String>> data = ExcelUtils.getCSVData("/src/main/resources/dataFiles/UserData.csv", true);
 
-        int maxUser = Math.min(data.size(),5); // Math.min function = compares two values and returns the smaller one.
+       int maxUser = Math.min(data.size(),5); // Math.min function = compares two values and returns the smaller one.
         List<String> createdUsers = new ArrayList<>(); // Username ArrayList to save created users.
 
 
@@ -98,7 +97,35 @@ public class SignUpTest extends BaseTest {
             }
             signUp.signUser(username,password,"Sign up successful.");
             createdUsers.add(username);
-            System.out.println(createdUsers);*/
+            System.out.println(createdUsers);
+        }
+    }*/
+
+    @Test
+    public void massiveSign() {
+        SignUpPage signUp = new SignUpPage(driver);
+        UserGenerator userData = new UserGenerator();
+        List<List<String>> data = ExcelUtils.getCSVData("/src/main/resources/dataFiles/UserData.csv", true);
+
+        for (List<String> userRow : data) {
+            String rawUsername = userRow.get(UserColumnIndex.username);
+            String password = userRow.get(UserColumnIndex.password);
+            String username = rawUsername + userData.userCSVDate();
+
+            switch (userRow.get(UserColumnIndex.userType)) {
+                case "new":
+                    signUp.registerUser(username, password);
+                    break;
+                case "passwordEmpty":
+                    signUp.passwordEmpty(rawUsername, password);
+                    break;
+                case "userEmpty":
+                    signUp.userEmpty(rawUsername, password);
+                    break;
+                case "exist":
+                    signUp.testUserExist(username, password);
+                    break;
+            }
         }
     }
 }
