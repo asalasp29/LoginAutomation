@@ -1,0 +1,7 @@
+username,password,userType
+employeeA,password111,new
+employeeB,password222,new
+employeeC,password333,new
+employeeT,,passwordEmpty
+,password444,userEmpty
+employeeA,password111,exist

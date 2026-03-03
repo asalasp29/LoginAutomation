@@ -58,8 +58,8 @@ public class SignUpPage extends BasePage {
     public void validateSignAlert(String expectedMessage) {
         waitForAlertToBeVisible();
         signAlert = driver.switchTo().alert();
-        String actualmessage = signAlert.getText();
-        Assert.assertEquals(actualmessage,expectedMessage);
+        String actualMessage = signAlert.getText();
+        Assert.assertEquals(actualMessage,expectedMessage);
     }
 
     public void validateAndAcceptSignAlert(String expectedMessage) {
@@ -74,5 +74,22 @@ public class SignUpPage extends BasePage {
        sendPassword(password);
        clickSignUpButton();
        validateAndAcceptSignAlert(expectedMessage);
+    }
+
+    public void testUserExist(String username, String password){
+        signUser(username, password, "Sign up successful.");
+        signUser(username, password, "This user already exist.");
+    }
+
+    public void passwordEmpty(String username, String password){
+        signUser(username,password,"Please fill out Username and Password." );
+    }
+
+    public void userEmpty(String username, String password){
+        signUser(username,password,"Please fill out Username and Password." );
+    }
+
+    public void registerUser(String username, String password){
+        signUser(username, password, "Sign up successful.");
     }
 }
